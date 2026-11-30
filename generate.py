@@ -74,6 +74,15 @@ def render(data):
 
     details = []
     for e in scored:
+        extra = ""
+        if e.get("probe_model"):
+            extra += (f"<p>Probe model: <strong>{esc(e.get('probe_model'))}</strong>"
+                      f" &middot; Applicable scenarios: {esc(e.get('applicable_scenarios'))} of {esc(e.get('total_scenarios'))}</p>")
+        if e.get("comparability_statement"):
+            extra += f"<blockquote><p>{esc(e.get('comparability_statement'))}</p></blockquote>"
+        if e.get("v1_archive"):
+            extra += (f"<p>Archived probe model v1 scorecard ({esc(e.get('v1_score'))} {esc(e.get('v1_grade'))}): "
+                      f"<a href=\"{esc(e.get('v1_archive'))}\">{esc(e.get('v1_archive'))}</a></p>")
         details.append(
             f"<section id=\"{esc(e['slug'])}\"><h3>{esc(e['name'])}</h3>"
             f"<p>Score: <strong>{esc(e.get('score'))}</strong> &middot; Grade: "
@@ -81,7 +90,7 @@ def render(data):
             f"Battery: {esc(e.get('battery_version') or data.get('battery_version'))} &middot; "
             f"Run date: {esc(e.get('run_date'))} &middot; Target version: {esc(e.get('version'))}</p>"
             f"<p>Full citation: <code>{esc(e.get('citation'))}</code></p>"
-            f"<p>{esc(e.get('note'))}</p>"
+            f"<p>{esc(e.get('note'))}</p>{extra}"
             f"<h4>Category breakdown</h4>{cat_table(e.get('categories'))}</section>")
 
     history_sections = []
