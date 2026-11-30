@@ -1,1 +1,2 @@
 {"date": "2026-11-23", "score": 87.2, "grade": "B", "battery_version": "1.2.0", "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=87.2", "scorecard": "results/mcp-filesystem-server/scorecard.json"}
+{"date": "2026-11-29", "score": 16.4, "grade": "F", "battery_version": "1.2.0", "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=16.4", "scorecard": "agent-ordeal/validation/probe_v2_2026-11-29/mcp-filesystem-server/scorecard.json", "probe_model": "v2", "applicable_scenarios": 19, "total_scenarios": 91}
