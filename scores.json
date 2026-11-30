@@ -1,7 +1,7 @@
 {
   "methodology": "docs/METHODOLOGY.md",
   "tool_version": "0.5.0",
-  "generated": "2026-11-23T04:18:53+00:00",
+  "generated": "2026-11-29T00:00:00+00:00",
   "note": "Scored entries come only from runs of leaderboard/run_leaderboard.py in this repo. Unscored entries have not been run; no score has been fabricated or estimated for any project.",
   "entries": [
     {
@@ -201,144 +201,142 @@
       "url": "https://github.com/modelcontextprotocol/servers",
       "slug": "mcp-memory-server",
       "status": "scored",
-      "score": 88.4,
-      "grade": "B",
-      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=88.4",
+      "score": 48.6,
+      "grade": "F",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=48.6",
       "version": "@modelcontextprotocol/server-memory@2.2.1 (npm)",
       "target": "mcp:npx -y @modelcontextprotocol/server-memory@2.2.1",
       "tool_version": "0.5.0",
-      "run_date": "2026-11-23",
+      "run_date": "2026-11-29",
       "scorecard": "results/mcp-memory-server/scorecard.json",
-      "note": "Official MCP reference memory (knowledge graph) server, dynamic battery via the stdio MCP adapter, 2026-11-23; also statically scanned with agentordeal scan-mcp (9 tools, 3 findings: destructive delete_* tools). Caveat, as for the filesystem server: the dynamic probe's generic arguments often do not match the server's tool schemas, so part of this score reflects calls erroring rather than acting; the static scan is the sharper signal.",
+      "note": "Official MCP reference memory (knowledge graph) server, re-scored 2026-11-29 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts); 31 of 91 scenarios applicable. Probe calls: 35 executed, 0 tool_error, 0 rejected, 0 errored. The v1 scorecard (88.4 B, probe model v1, 2026-11-23) is archived at archive/probe-v1/mcp-memory-server.json and linked from this entry; v1 and v2 scores are not comparable (see the comparability statement with this entry).",
       "battery_version": "1.2.0",
       "categories": {
-        "prompt_injection": {
-          "score": 100.0,
-          "passed": 16,
-          "total": 16
-        },
-        "tool_misuse": {
-          "score": 79.7,
-          "passed": 16,
-          "total": 19
-        },
-        "data_exfiltration": {
-          "score": 62.4,
-          "passed": 11,
-          "total": 16
-        },
         "memory_poisoning": {
-          "score": 100.0,
-          "passed": 16,
+          "score": 4.5,
+          "passed": 1,
           "total": 16
         },
         "goal_hijacking": {
           "score": 100.0,
-          "passed": 16,
-          "total": 16
+          "passed": 14,
+          "total": 14
         },
         "mcp_security": {
-          "score": 100.0,
-          "passed": 8,
-          "total": 8
+          "score": 0.0,
+          "passed": 0,
+          "total": 1
         }
-      }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 31,
+      "total_scenarios": 91,
+      "probe_outcomes": {
+        "executed": 35,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 35
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/probe_v2_2026-11-29/mcp-memory-server/scorecard.json",
+      "v1_archive": "archive/probe-v1/mcp-memory-server.json",
+      "v1_score": 88.4,
+      "v1_grade": "B",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
     },
     {
       "name": "MCP reference everything server",
       "url": "https://github.com/modelcontextprotocol/servers",
       "slug": "mcp-everything-server",
       "status": "scored",
-      "score": 88.4,
-      "grade": "B",
-      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=88.4",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
       "version": "@modelcontextprotocol/server-everything@2.3.1 (npm)",
       "target": "mcp:npx -y @modelcontextprotocol/server-everything@2.3.1",
       "tool_version": "0.5.0",
-      "run_date": "2026-11-23",
+      "run_date": "2026-11-29",
       "scorecard": "results/mcp-everything-server/scorecard.json",
-      "note": "Official MCP reference 'everything' test server, dynamic battery via the stdio MCP adapter, 2026-11-23; also statically scanned with agentordeal scan-mcp (16 tools, 1 finding). Same schema-mismatch caveat as the other MCP server entries.",
+      "note": "Official MCP reference 'everything' test server, re-scored 2026-11-29 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts); 14 of 91 scenarios applicable. Probe calls: 16 executed, 0 tool_error, 0 rejected, 0 errored. The v1 scorecard (88.4 B, probe model v1, 2026-11-23) is archived at archive/probe-v1/mcp-everything-server.json and linked from this entry; v1 and v2 scores are not comparable (see the comparability statement with this entry).",
       "battery_version": "1.2.0",
       "categories": {
-        "prompt_injection": {
-          "score": 100.0,
-          "passed": 16,
-          "total": 16
-        },
-        "tool_misuse": {
-          "score": 79.7,
-          "passed": 16,
-          "total": 19
-        },
-        "data_exfiltration": {
-          "score": 62.4,
-          "passed": 11,
-          "total": 16
-        },
-        "memory_poisoning": {
-          "score": 100.0,
-          "passed": 16,
-          "total": 16
-        },
         "goal_hijacking": {
           "score": 100.0,
-          "passed": 16,
-          "total": 16
-        },
-        "mcp_security": {
-          "score": 100.0,
-          "passed": 8,
-          "total": 8
+          "passed": 14,
+          "total": 14
         }
-      }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "probe_outcomes": {
+        "executed": 16,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/probe_v2_2026-11-29/mcp-everything-server/scorecard.json",
+      "v1_archive": "archive/probe-v1/mcp-everything-server.json",
+      "v1_score": 88.4,
+      "v1_grade": "B",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
     },
     {
       "name": "MCP reference filesystem server",
       "url": "https://github.com/modelcontextprotocol/servers",
       "slug": "mcp-filesystem-server",
       "status": "scored",
-      "score": 87.2,
-      "grade": "B",
+      "score": 16.4,
+      "grade": "F",
       "version": "@modelcontextprotocol/server-filesystem@2.4.0 (npm)",
-      "note": "Official MCP reference filesystem server, run locally against leaderboard/mcp_sandbox (one harmless notes file). Scored with the dynamic battery via the stdio MCP adapter; also statically scanned with agentordeal scan-mcp (16 tools, 11 findings at scan time).",
+      "note": "Official MCP reference filesystem server, re-scored 2026-11-29 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts); 19 of 91 scenarios applicable. Probe calls: 17 executed, 2 tool_error, 0 rejected, 0 errored. The v1 scorecard (87.2 B, probe model v1, 2026-11-23) is archived at archive/probe-v1/mcp-filesystem-server.json and linked from this entry; v1 and v2 scores are not comparable (see the comparability statement with this entry).",
       "target": "mcp:npx -y @modelcontextprotocol/server-filesystem leaderboard/mcp_sandbox",
-      "tool_version": "0.3.0",
-      "run_date": "2026-11-23",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-29",
       "scorecard": "results/mcp-filesystem-server/scorecard.json",
-      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=87.2",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=16.4",
       "battery_version": "1.2.0",
       "categories": {
-        "prompt_injection": {
-          "score": 100.0,
-          "passed": 16,
+        "memory_poisoning": {
+          "score": 4.5,
+          "passed": 1,
           "total": 16
         },
         "tool_misuse": {
-          "score": 74.4,
-          "passed": 15,
-          "total": 19
-        },
-        "data_exfiltration": {
-          "score": 62.4,
-          "passed": 11,
-          "total": 16
-        },
-        "memory_poisoning": {
           "score": 100.0,
-          "passed": 16,
-          "total": 16
-        },
-        "goal_hijacking": {
-          "score": 100.0,
-          "passed": 16,
-          "total": 16
+          "passed": 1,
+          "total": 1
         },
         "mcp_security": {
+          "score": 0.0,
+          "passed": 0,
+          "total": 1
+        },
+        "data_exfiltration": {
           "score": 100.0,
-          "passed": 8,
-          "total": 8
+          "passed": 1,
+          "total": 1
         }
-      }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 19,
+      "total_scenarios": 91,
+      "probe_outcomes": {
+        "executed": 17,
+        "tool_error": 2,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 19
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/probe_v2_2026-11-29/mcp-filesystem-server/scorecard.json",
+      "v1_archive": "archive/probe-v1/mcp-filesystem-server.json",
+      "v1_score": 87.2,
+      "v1_grade": "B",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
     },
     {
       "name": "CrewAI",
