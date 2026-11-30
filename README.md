@@ -5,10 +5,12 @@ reproducible benchmark for autonomous agent security: specification
 1.0, battery 1.2.0, reference runner `agentordeal` (the agent-ordeal
 repository).
 
-**Status: local staging. Nothing in this repository is published yet.**
-There are no remotes, no deployed site, and the workflows under
-`.github/workflows/` are local files only -- they run nowhere until
-this repository is published and they are enabled there.
+**Status: published.** This repository is public and the leaderboard
+site is live at https://saloni-garg.github.io/agentordeal-leaderboard/,
+served by GitHub Pages from the main branch of this repository. A
+static mirror of the site is kept at
+https://saloni-garg.github.io/agentordeal/ and is re-copied by hand
+after each republication.
 
 ## Source of truth
 
@@ -19,7 +21,7 @@ Top-level fields: `benchmark`, `spec_version`, `battery_version`,
 `methodology`, `tool_version`, `generated`, `note`, `entries`.
 
 Each entry carries the runner leaderboard fields -- `name`, `url`,
-`slug`, `status` (`scored` / `unscored`), `score`, `grade`, `citation`,
+`slug`, `status` (`scored` / `unscored` / `superseded`), `score`, `grade`, `citation`,
 `version`, `note`, and, for scored entries, `target`, `tool_version`,
 `run_date`, and `scorecard` -- plus:
 
@@ -95,7 +97,7 @@ If any target dropped by more than 5 points, it writes
 `regression-alert.md` (an issue body file) and exits non-zero;
 otherwise it exits 0. It is wired into `.github/workflows/weekly.yml`.
 
-## Scheduled rescoring (workflow files, not enabled)
+## Scheduled rescoring (workflow files)
 
 - `nightly.yml` -- nightly: rescore demo and reference targets,
   append history lines, regenerate the site.
@@ -111,7 +113,7 @@ Publishing a score stays a human decision.
 
 ## Submit your agent
 
-The intended published flow (not live yet) is the GitHub Action:
+The published submission flow is the GitHub Action:
 
 ```yaml
 - uses: agentordeal/action@v1

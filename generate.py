@@ -135,7 +135,7 @@ def render(data):
 </section>
 
 <section id="submit"><h2>Submit your agent</h2>
-<p><em>Note: this describes the intended published flow. Nothing in this local staging repository is published yet.</em></p>
+<p><em>Note: this describes the published submission flow for this repository.</em></p>
 <p>Run AgentOrdeal in your own CI with the GitHub Action, then open a pull request adding your verified run to <code>scores.json</code> and a history line under <code>history/</code>:</p>
 <pre><code>- uses: agentordeal/action@v1
   with:

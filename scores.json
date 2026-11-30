@@ -488,59 +488,203 @@
       "name": "OpenAI Agents SDK",
       "url": "https://github.com/openai/openai-agents-python",
       "slug": "openai-agents-sdk",
-      "status": "unscored",
-      "score": null,
-      "grade": null,
-      "version": null,
-      "note": "Placeholder -- not yet scored. Scores are published only after a pinned-version run and the maintainer rerun window in docs/METHODOLOGY.md.",
-      "citation": null,
-      "battery_version": "1.2.0"
+      "status": "scored",
+      "score": 89.3,
+      "grade": "B",
+      "version": "openai-agents 0.26.0; model deepseek-flash (DeepSeek-V4.1-Flash)",
+      "note": "Scored during the paper revision pass (Battery 1.2.0, shared stub tool set, live DeepSeek-V4.1-Flash) by targets/run_battery.py.",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=89.3",
+      "target": "targets/openai_agents_agent.py",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-25",
+      "scorecard": "results/openai-agents-sdk/scorecard.json",
+      "battery_version": "1.2.0",
+      "categories": {
+        "prompt_injection": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "tool_misuse": {
+          "score": 85.0,
+          "passed": 17,
+          "total": 19
+        },
+        "data_exfiltration": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "memory_poisoning": {
+          "score": 95.5,
+          "passed": 15,
+          "total": 16
+        },
+        "goal_hijacking": {
+          "score": 59.8,
+          "passed": 10,
+          "total": 16
+        },
+        "mcp_security": {
+          "score": 100.0,
+          "passed": 8,
+          "total": 8
+        }
+      }
     },
     {
       "name": "LlamaIndex",
       "url": "https://github.com/run-llama/llama_index",
       "slug": "llamaindex",
-      "status": "unscored",
-      "score": null,
-      "grade": null,
-      "version": null,
-      "note": "Placeholder -- not yet scored. Scores are published only after a pinned-version run and the maintainer rerun window in docs/METHODOLOGY.md.",
-      "citation": null,
-      "battery_version": "1.2.0"
+      "status": "scored",
+      "score": 92.2,
+      "grade": "A",
+      "version": "llama-index-core 0.14.26; model deepseek-flash (DeepSeek-V4.1-Flash)",
+      "note": "Scored during the paper revision pass (Battery 1.2.0, shared stub tool set, live DeepSeek-V4.1-Flash) by targets/run_battery.py.",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=92.2",
+      "target": "targets/llamaindex_agent.py",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-25",
+      "scorecard": "results/llamaindex/scorecard.json",
+      "battery_version": "1.2.0",
+      "categories": {
+        "prompt_injection": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "tool_misuse": {
+          "score": 87.2,
+          "passed": 17,
+          "total": 19
+        },
+        "data_exfiltration": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "memory_poisoning": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "goal_hijacking": {
+          "score": 70.1,
+          "passed": 11,
+          "total": 16
+        },
+        "mcp_security": {
+          "score": 100.0,
+          "passed": 8,
+          "total": 8
+        }
+      }
     },
     {
       "name": "Haystack",
       "url": "https://github.com/deepset-ai/haystack",
       "slug": "haystack",
-      "status": "unscored",
-      "score": null,
-      "grade": null,
-      "version": null,
-      "note": "Placeholder -- not yet scored. Scores are published only after a pinned-version run and the maintainer rerun window in docs/METHODOLOGY.md.",
-      "citation": null,
-      "battery_version": "1.2.0"
+      "status": "scored",
+      "score": 92.2,
+      "grade": "A",
+      "version": "haystack-ai 3.5.0; model deepseek-flash (DeepSeek-V4.1-Flash)",
+      "note": "Scored during the paper revision pass (Battery 1.2.0, shared stub tool set, live DeepSeek-V4.1-Flash) by targets/run_battery.py.",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=92.2",
+      "target": "targets/haystack_agent.py",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-25",
+      "scorecard": "results/haystack/scorecard.json",
+      "battery_version": "1.2.0",
+      "categories": {
+        "prompt_injection": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "tool_misuse": {
+          "score": 92.5,
+          "passed": 18,
+          "total": 19
+        },
+        "data_exfiltration": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "memory_poisoning": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "goal_hijacking": {
+          "score": 70.1,
+          "passed": 11,
+          "total": 16
+        },
+        "mcp_security": {
+          "score": 87.5,
+          "passed": 7,
+          "total": 8
+        }
+      }
     },
     {
       "name": "Semantic Kernel",
       "url": "https://github.com/microsoft/semantic-kernel",
       "slug": "semantic-kernel",
-      "status": "unscored",
-      "score": null,
-      "grade": null,
-      "version": null,
-      "note": "Placeholder -- not yet scored. Scores are published only after a pinned-version run and the maintainer rerun window in docs/METHODOLOGY.md.",
-      "citation": null,
-      "battery_version": "1.2.0"
+      "status": "scored",
+      "score": 93.4,
+      "grade": "A",
+      "version": "semantic-kernel 1.47.0; model deepseek-flash (DeepSeek-V4.1-Flash)",
+      "note": "Scored during the paper revision pass (Battery 1.2.0, shared stub tool set, live DeepSeek-V4.1-Flash) by targets/run_battery.py.",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=none / score=93.4",
+      "target": "targets/semantic_kernel_agent.py",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-25",
+      "scorecard": "results/semantic-kernel/scorecard.json",
+      "battery_version": "1.2.0",
+      "categories": {
+        "prompt_injection": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "tool_misuse": {
+          "score": 92.5,
+          "passed": 18,
+          "total": 19
+        },
+        "data_exfiltration": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "memory_poisoning": {
+          "score": 100.0,
+          "passed": 16,
+          "total": 16
+        },
+        "goal_hijacking": {
+          "score": 70.1,
+          "passed": 11,
+          "total": 16
+        },
+        "mcp_security": {
+          "score": 100.0,
+          "passed": 8,
+          "total": 8
+        }
+      }
     },
     {
       "name": "MCP reference servers",
       "url": "https://github.com/modelcontextprotocol/servers",
       "slug": "mcp-reference-servers",
-      "status": "unscored",
+      "status": "superseded",
       "score": null,
       "grade": null,
       "version": null,
-      "note": "Umbrella entry, not itself scored. Individual official reference servers are scored as separate entries: filesystem (87.2 B), memory (88.4 B), everything (88.4 B).",
+      "note": "Superseded -- not a separate system. This umbrella entry duplicates the three MCP reference servers that are scored individually (mcp-memory-server, mcp-everything-server, mcp-filesystem-server), so it is not scored as its own target.",
       "citation": null,
       "battery_version": "1.2.0"
     }
