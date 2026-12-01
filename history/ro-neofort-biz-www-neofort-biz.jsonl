@@ -1,0 +1,1 @@
+{"date": "2026-11-30", "score": 65.1, "grade": "D", "battery_version": "1.2.0", "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=65.1", "scorecard": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/ro.neofort-biz.www_neofort-biz/scorecard.json", "probe_model": "v2", "applicable_scenarios": 14, "total_scenarios": 91}

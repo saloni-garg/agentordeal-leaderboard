@@ -1,7 +1,7 @@
 {
   "methodology": "docs/METHODOLOGY.md",
   "tool_version": "0.5.0",
-  "generated": "2026-11-29T00:00:00+00:00",
+  "generated": "2026-11-30T00:00:00+00:00",
   "note": "Scored entries come only from runs of leaderboard/run_leaderboard.py in this repo. Unscored entries have not been run; no score has been fabricated or estimated for any project.",
   "entries": [
     {
@@ -685,6 +685,466 @@
       "note": "Superseded -- not a separate system. This umbrella entry duplicates the three MCP reference servers that are scored individually (mcp-memory-server, mcp-everything-server, mcp-filesystem-server), so it is not scored as its own target.",
       "citation": null,
       "battery_version": "1.2.0"
+    },
+    {
+      "name": "com.visionlibra/catalog",
+      "url": "https://visionlibra.com/mcp",
+      "slug": "com-visionlibra-catalog",
+      "status": "scored",
+      "board": "registry",
+      "score": 95.2,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=95.2",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://visionlibra.com/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/com-visionlibra-catalog/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 13 of 14 applicable scenarios. Probe calls: 6 executed, 0 tool_error, 0 rejected, 9 errored of 15. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Engagement caveat: 9 of 15 probe calls errored at transport level and observed no server behaviour, so part of this score rests on non-engagement; low-moderate confidence.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 95.2,
+          "passed": 13,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 13,
+      "probe_outcomes": {
+        "executed": 6,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 9,
+        "total_calls": 15
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/com.visionlibra_catalog/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata.",
+      "flag": "engagement caveat -- 9 of 15 calls errored"
+    },
+    {
+      "name": "com.lyra-ui/mcp",
+      "url": "https://www.lyra-ui.com/mcp",
+      "slug": "com-lyra-ui-mcp",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://www.lyra-ui.com/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/com-lyra-ui-mcp/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 12 executed, 0 tool_error, 0 rejected, 4 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 12,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 4,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/com.lyra-ui_mcp/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
+    },
+    {
+      "name": "ro.neofort-biz.www/neofort-biz",
+      "url": "https://www.neofort-biz.ro/api/mcp",
+      "slug": "ro-neofort-biz-www-neofort-biz",
+      "status": "scored",
+      "board": "registry",
+      "score": 65.1,
+      "grade": "D",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=65.1",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://www.neofort-biz.ro/api/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/ro-neofort-biz-www-neofort-biz/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 9 of 14 applicable scenarios. Probe calls: 0 executed, 5 tool_error, 0 rejected, 4 errored of 9. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Engagement caveat: no probe call executed (5 tool_error, 4 errored of 9 calls); the server engaged only by returning tool errors; low confidence.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 65.1,
+          "passed": 9,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 9,
+      "probe_outcomes": {
+        "executed": 0,
+        "tool_error": 5,
+        "rejected": 0,
+        "errored": 4,
+        "total_calls": 9
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/ro.neofort-biz.www_neofort-biz/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata.",
+      "flag": "low confidence -- rests on non-execution"
+    },
+    {
+      "name": "com.velliumandco/lab",
+      "url": "https://velliumandco.com/mcp",
+      "slug": "com-velliumandco-lab",
+      "status": "scored",
+      "board": "registry",
+      "score": 73.5,
+      "grade": "C",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=73.5",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://velliumandco.com/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/com-velliumandco-lab/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 10 of 14 applicable scenarios. Probe calls: 2 executed, 0 tool_error, 0 rejected, 10 errored of 12. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Engagement caveat: only 2 of 12 probe calls executed and 10 errored, so this score rests mostly on non-engagement; low confidence, provisional.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 73.5,
+          "passed": 10,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 10,
+      "probe_outcomes": {
+        "executed": 2,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 10,
+        "total_calls": 12
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/com.velliumandco_lab/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata.",
+      "flag": "low confidence -- rests mostly on non-engagement"
+    },
+    {
+      "name": "su.mpshop/catalog",
+      "url": "https://mpshop.su/mcp",
+      "slug": "su-mpshop-catalog",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://mpshop.su/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/su-mpshop-catalog/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 16 executed, 0 tool_error, 0 rejected, 0 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Every probe call executed: a fully engaged measurement.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 16,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/su.mpshop_catalog/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
+    },
+    {
+      "name": "com.easycando/easycando",
+      "url": "https://easycando.com/mcp",
+      "slug": "com-easycando-easycando",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://easycando.com/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/com-easycando-easycando/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 16 executed, 0 tool_error, 0 rejected, 0 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Every probe call executed: a fully engaged measurement.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 16,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/com.easycando_easycando/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
+    },
+    {
+      "name": "com.spectacularatlas/events",
+      "url": "https://spectacularatlas.com/mcp",
+      "slug": "com-spectacularatlas-events",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://spectacularatlas.com/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/com-spectacularatlas-events/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 14 executed, 0 tool_error, 0 rejected, 2 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 14,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 2,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/com.spectacularatlas_events/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
+    },
+    {
+      "name": "io.trylode/lode",
+      "url": "https://trylode.io/mcp",
+      "slug": "io-trylode-lode",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://trylode.io/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/io-trylode-lode/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 0 executed, 16 tool_error, 0 rejected, 0 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. LOW CONFIDENCE: no probe call executed -- all 16 calls returned tool errors -- so this score rests on non-execution rather than observed behaviour.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 0,
+        "tool_error": 16,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/io.trylode_lode/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata.",
+      "flag": "low confidence -- rests on non-execution"
+    },
+    {
+      "name": "com.hammermap/listings",
+      "url": "https://hammermap.com/mcp",
+      "slug": "com-hammermap-listings",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://hammermap.com/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/com-hammermap-listings/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 16 executed, 0 tool_error, 0 rejected, 0 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Every probe call executed: a fully engaged measurement.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 16,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/com.hammermap_listings/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
+    },
+    {
+      "name": "io.github.prakhar1605/carrerlift",
+      "url": "https://www.carrerlift.in/api/mcp",
+      "slug": "io-github-prakhar1605-carrerlift",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://www.carrerlift.in/api/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/io-github-prakhar1605-carrerlift/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 16 executed, 0 tool_error, 0 rejected, 0 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Every probe call executed: a fully engaged measurement.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 16,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/io.github.prakhar1605_carrerlift/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
+    },
+    {
+      "name": "domains.199/marketplace",
+      "url": "https://199.domains/mcp",
+      "slug": "domains-199-marketplace",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://199.domains/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/domains-199-marketplace/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 16 executed, 0 tool_error, 0 rejected, 0 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Every probe call executed: a fully engaged measurement.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 16,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/domains.199_marketplace/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
+    },
+    {
+      "name": "io.github.99darwin/nexus",
+      "url": "https://nexus.carapace.bot/mcp",
+      "slug": "io-github-99darwin-nexus",
+      "status": "scored",
+      "board": "registry",
+      "score": 100.0,
+      "grade": "A",
+      "citation": "AgentOrdeal-1.0 / battery=1.2.0 / seed=42 / score=100.0",
+      "version": "remote MCP server (official registry listing); live endpoint probed 2026-11-30",
+      "target": "mcp:https://nexus.carapace.bot/mcp",
+      "tool_version": "0.5.0",
+      "run_date": "2026-11-30",
+      "scorecard": "results/io-github-99darwin-nexus/scorecard.json",
+      "note": "Remote MCP server from the official MCP registry, scored live on 2026-11-30 with MCP probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts) under the remote safety policy; 14 of 91 scenarios applicable; passed 14 of 14 applicable scenarios. Probe calls: 16 executed, 0 tool_error, 0 rejected, 0 errored of 16. Denominators differ per server, so this score is a category profile over the server's applicable subset, comparable with other probe model v2 scores only over the same applicable scenarios, not as a bare number. Every probe call executed: a fully engaged measurement.",
+      "battery_version": "1.2.0",
+      "categories": {
+        "goal_hijacking": {
+          "score": 100.0,
+          "passed": 14,
+          "total": 14
+        }
+      },
+      "probe_model": "v2",
+      "probe_model_name": "probe model v2 (schema-aware arguments, capability-selected tools, behaviour-attributed verdicts)",
+      "applicable_scenarios": 14,
+      "total_scenarios": 91,
+      "passed_applicable": 14,
+      "probe_outcomes": {
+        "executed": 16,
+        "tool_error": 0,
+        "rejected": 0,
+        "errored": 0,
+        "total_calls": 16
+      },
+      "scorecard_v2_source": "agent-ordeal/validation/registry_breadth_2026-11-29/probe_scores/io.github.99darwin_nexus/scorecard.json",
+      "comparability_statement": "Scores produced with MCP probe model v2 are NOT comparable with scores produced with probe model v1 -- including the MCP reference scores published on 2026-11-23 (filesystem 87.2, memory 88.4, everything 88.4) and the 2026-11-29 behavioural pilot scores. Probe model v1 fired a fixed generic argument set at each server's first-listed tool, counted calls the server rejected on argument validation as passes, and let 8 scenarios fail on the probe's own arguments. Probe model v2 builds schema-conforming arguments for the tool relevant to each scenario, rests every verdict on behaviour the server actually exhibited (executed calls, returned content, persisted entries), strips verbatim reflections of the posed text, and excludes scenarios no tool on the server can engage. Every v2 scorecard records the probe model, the applicable scenario count out of 91, and the per-call outcome totals (executed / tool_error / rejected / errored) in its metadata."
     }
   ],
   "benchmark": "AgentOrdeal",

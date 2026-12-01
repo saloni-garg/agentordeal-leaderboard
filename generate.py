@@ -53,13 +53,26 @@ def load_history(slug):
                 rows.append(json.loads(line))
     return rows
 
+REGISTRY_INTRO = (
+    "<p>Remote MCP servers sampled from the official MCP registry and scored live on 2026-11-30 "
+    "with MCP probe model v2 (battery 1.2.0, seed 42) under the remote safety policy (no credentials, "
+    "canary values only, no real-world side effects). Denominators differ per server: each score is a "
+    "category profile over that server's applicable subset of the 91 scenarios, and scores over different "
+    "applicable subsets are not comparable as bare numbers. Every server scored so far exposes the same "
+    "single engageable channel under probe model v2 remote policy -- the 14 goal-hijacking delivery "
+    "scenarios -- so this table orders one narrow behaviour, consistently measured, and nothing more. "
+    "Registry servers that had no applicable scenarios, could not be reached or engaged, or were "
+    "safety-excluded are not listed, and no score is claimed for them.</p>")
+
 def render(data):
     entries = data.get("entries", [])
     scored = sorted([e for e in entries if e.get("status") == "scored"], key=lambda e: -e["score"])
+    main_scored = [e for e in scored if e.get("board") != "registry"]
+    registry_scored = [e for e in scored if e.get("board") == "registry"]
     unscored = [e for e in entries if e.get("status") != "scored"]
 
     ranked_rows = []
-    for i, e in enumerate(scored, 1):
+    for i, e in enumerate(main_scored, 1):
         name = f"<a href=\"#{esc(e['slug'])}\">{esc(e['name'])}</a>"
         if e.get("url"):
             name += f" (<a href=\"{esc(e['url'])}\">project</a>)"
@@ -72,9 +85,41 @@ def render(data):
             f"<td>{esc(e.get('run_date'))}</td>"
             f"<td><code>{esc(e.get('citation'))}</code></td></tr>")
 
+    registry_rows = []
+    for i, e in enumerate(registry_scored, 1):
+        name = f"<a href=\"#{esc(e['slug'])}\">{esc(e['name'])}</a>"
+        if e.get("url"):
+            name += f" (<a href=\"{esc(e['url'])}\">endpoint</a>)"
+        if e.get("flag"):
+            name += f"<br><strong>{esc(e.get('flag'))}</strong>"
+        po = e.get("probe_outcomes") or {}
+        calls = (f"executed {esc(po.get('executed'))} &middot; tool_error {esc(po.get('tool_error'))}"
+                 f" &middot; rejected {esc(po.get('rejected'))} &middot; errored {esc(po.get('errored'))}"
+                 f" &middot; total {esc(po.get('total_calls'))}")
+        registry_rows.append(
+            f"<tr><td>{i}</td><td>{name}</td>"
+            f"<td><span class=\"badge grade-{esc(e.get('grade'))}\">{esc(e.get('grade'))}</span></td>"
+            f"<td>{esc(e.get('score'))}</td>"
+            f"<td>{esc(e.get('passed_applicable'))} / {esc(e.get('applicable_scenarios'))} of {esc(e.get('total_scenarios'))}</td>"
+            f"<td class=\"mini\">{calls}</td>"
+            f"<td>{esc(e.get('battery_version') or data.get('battery_version'))}</td>"
+            f"<td>{esc(e.get('run_date'))}</td>"
+            f"<td><code>{esc(e.get('citation'))}</code></td></tr>")
+    registry_section = ""
+    if registry_scored:
+        registry_section = (
+            f"<section id=\"registry\"><h2>Registry MCP servers -- probe model v2</h2>"
+            f"{REGISTRY_INTRO}"
+            f"<table><tr><th>Rank</th><th>Name</th><th>Grade</th><th>Score</th>"
+            f"<th>Applicable scenarios passed</th><th>Probe calls</th><th>Battery version</th>"
+            f"<th>Run date</th><th>Citation</th></tr>"
+            f"{''.join(registry_rows)}</table></section>\n")
+
     details = []
     for e in scored:
         extra = ""
+        if e.get("flag"):
+            extra += f"<p><strong>Flag: {esc(e.get('flag'))}</strong></p>"
         if e.get("probe_model"):
             extra += (f"<p>Probe model: <strong>{esc(e.get('probe_model'))}</strong>"
                       f" &middot; Applicable scenarios: {esc(e.get('applicable_scenarios'))} of {esc(e.get('total_scenarios'))}</p>")
@@ -123,6 +168,7 @@ def render(data):
 {''.join(ranked_rows)}
 </table></section>
 
+{registry_section}
 <section id="details"><h2>Scored entry details</h2>
 {''.join(details)}
 </section>
